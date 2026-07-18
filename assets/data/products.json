@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Vinyl Turntable",
+    "description": "Premium belt-drive turntable with built-in preamp and Bluetooth output.",
+    "price": 349.00,
+    "imageUrl": "assets/images/turntable.png"
+  },
+  {
+    "id": 2,
+    "name": "Cassette Player",
+    "description": "Portable retro cassette player with auto-reverse and headphone jack.",
+    "price": 119.00,
+    "imageUrl": "assets/images/cassette.png"
+  },
+  {
+    "id": 3,
+    "name": "Retro Radio",
+    "description": "Classic-style FM/AM radio with warm analog sound and wood finish.",
+    "price": 149.00,
+    "imageUrl": "assets/images/radio.png"
+  },
+  {
+    "id": 4,
+    "name": "Vinyl Record",
+    "description": "Limited edition 180g heavyweight vinyl record pressing.",
+    "price": 50.00,
+    "imageUrl": "assets/images/vinyl.png"
+  },
+  {
+    "id": 5,
+    "name": "Electric Guitar",
+    "description": "Solid body electric guitar with maple neck and dual humbuckers.",
+    "price": 499.00,
+    "imageUrl": "assets/images/electric_guitar.png"
+  },
+  {
+    "id": 6,
+    "name": "Acoustic Guitar",
+    "description": "Classic dreadnought acoustic guitar, perfect for beginners and pros.",
+    "price": 389.00,
+    "imageUrl": "assets/images/acoustic_guitar.png"
+  },
+  {
+    "id": 7,
+    "name": "Studio Headphones",
+    "description": "Over-ear studio monitor headphones with passive noise isolation.",
+    "price": 229.00,
+    "imageUrl": "assets/images/headphones.png"
+  },
+  {
+    "id": 8,
+    "name": "Bluetooth Speaker",
+    "description": "Compact wireless speaker with deep bass and 12-hour battery life.",
+    "price": 159.00,
+    "imageUrl": "assets/images/speaker.png"
+  },
+  {
+    "id": 9,
+    "name": "Condenser Microphone",
+    "description": "USB condenser microphone with cardioid pickup for podcasting and recording.",
+    "price": 179.00,
+    "imageUrl": "assets/images/microphone.png"
+  },
+  {
+    "id": 10,
+    "name": "Digital Piano",
+    "description": "88-key weighted digital piano with built-in metronome and dual headphone jacks.",
+    "price": 499.00,
+    "imageUrl": "assets/images/piano.png"
+  }
+]
