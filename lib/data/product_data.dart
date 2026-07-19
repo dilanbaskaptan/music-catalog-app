@@ -2,8 +2,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import '../models/product.dart';
 
-// assets/data/products.json dosyasını okuyup Product listesine çevirir.
-// Gerçek bir API yerine, projeye gömülü (local) bir JSON dosyası kullanılır.
+// Gerçek bir API yok, ürünler projeye gömülü JSON dosyasından okunuyor.
 Future<List<Product>> loadProducts() async {
   final jsonString = await rootBundle.loadString('assets/data/products.json');
   final List<dynamic> jsonList = jsonDecode(jsonString) as List<dynamic>;

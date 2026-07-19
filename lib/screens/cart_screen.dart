@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 
-// Basit bir öğretim projesi olduğu için sepeti, uygulama genelinde
-// paylaşılan global bir liste olarak tutuyoruz (state management paketi kullanmıyoruz).
-// Gerçek bir üründe bu Provider/Riverpod/Bloc gibi bir çözümle yönetilir.
+// Eğitim projesi olduğu için sepeti Provider/Riverpod gibi bir paket yerine
+// düz global bir liste ile tutuyoruz - basit ama gerçek projede önerilmez.
 List<Product> cartItems = [];
 
-// Sepet sayfası: eklenen ürünleri listeler, çıkarmaya izin verir
-// ve toplam tutarı hesaplar.
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -16,14 +13,12 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
-  // Sepetten bir ürünü çıkarır ve ekranı günceller.
   void _removeFromCart(int index) {
     setState(() {
       cartItems.removeAt(index);
     });
   }
 
-  // Sepetteki tüm ürünlerin toplam fiyatını hesaplar.
   double get _totalPrice =>
       cartItems.fold(0.0, (total, product) => total + product.price);
 
@@ -32,9 +27,7 @@ class _CartScreenState extends State<CartScreen> {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Cart'),
-      ),
+      appBar: AppBar(title: const Text('My Cart')),
       body: cartItems.isEmpty
           ? const Center(child: Text('Your cart is empty.'))
           : Column(
@@ -60,7 +53,6 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                         title: Text(product.name),
                         subtitle: Text('€${product.price.toStringAsFixed(2)}'),
-                        // Sepetten çıkarma butonu.
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),
                           tooltip: 'Remove from cart',
@@ -70,20 +62,24 @@ class _CartScreenState extends State<CartScreen> {
                     },
                   ),
                 ),
-                // Alt kısımda toplam tutarı gösteren sabit bir bölüm.
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: colorScheme.surface,
-                    border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
+                    border: Border(
+                      top: BorderSide(color: colorScheme.outlineVariant),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'Total',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       Text(
                         '€${_totalPrice.toStringAsFixed(2)}',

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../data/product_data.dart';
 import '../models/product.dart';
 
-// Uygulamanın ana ekranı: ürünleri kart şeklinde grid (ızgara) düzeninde listeler
-// ve isme göre filtreleme yapan bir arama çubuğu içerir.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -12,16 +10,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Arama kutusunun mevcut metnini kontrol etmek için kullanılır.
   final TextEditingController _searchController = TextEditingController();
 
-  // JSON dosyasından okunan tüm ürünler (arama filtresinden bağımsız, orijinal liste).
+  // _allProducts hep sabit kalıyor, arama filtresi _filteredProducts üzerinden çalışıyor
   List<Product> _allProducts = [];
-
-  // Ekranda gösterilecek filtrelenmiş ürün listesi.
   List<Product> _filteredProducts = [];
 
-  // assets/data/products.json okuma işleminin durumunu tutan Future.
   late Future<List<Product>> _productsFuture;
 
   @override
@@ -32,21 +26,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
-    // Controller'ı bellekte gereksiz yere tutmamak için kapatıyoruz.
     _searchController.dispose();
     super.dispose();
   }
 
-  // Arama kutusuna her karakter girildiğinde çağrılır.
-  // Ürün adında arama metnini içerenleri filtreler.
   void _onSearchChanged(String query) {
     setState(() {
       if (query.isEmpty) {
         _filteredProducts = _allProducts;
       } else {
         _filteredProducts = _allProducts
-            .where((product) =>
-                product.name.toLowerCase().contains(query.toLowerCase()))
+            .where(
+              (product) =>
+                  product.name.toLowerCase().contains(query.toLowerCase()),
+            )
             .toList();
       }
     });
@@ -60,7 +53,6 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Mini Catalog'),
         actions: [
-          // Sepet ekranına gitmek için AppBar'daki sepet ikonu.
           IconButton(
             icon: const Icon(Icons.shopping_cart_outlined),
             tooltip: 'Cart',
@@ -72,7 +64,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          // Arama çubuğu
           Padding(
             padding: const EdgeInsets.all(12.0),
             child: TextField(
@@ -90,7 +81,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          // Ürünlerin listelendiği grid alanı: JSON verisi FutureBuilder ile okunur.
           Expanded(
             child: FutureBuilder<List<Product>>(
               future: _productsFuture,
@@ -102,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   return const Center(child: Text('Failed to load products.'));
                 }
 
-                // Veri ilk kez geldiğinde listeleri doldur (sadece bir kez).
+                // ilk build'de listeyi bir kere dolduruyoruz
                 if (_allProducts.isEmpty) {
                   _allProducts = snapshot.data!;
                   _filteredProducts = _allProducts;
@@ -114,7 +104,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 return GridView.builder(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  // 2 sütunlu bir ızgara düzeni oluşturuyoruz.
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
@@ -136,8 +125,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// Grid içinde gösterilen tek bir ürün kartı.
-// Tıklandığında ürün detay sayfasına yönlendirir.
 class _ProductCard extends StatelessWidget {
   final Product product;
 
@@ -149,25 +136,16 @@ class _ProductCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          // Named route + arguments kullanarak ürün detay sayfasına geçiş.
-          Navigator.pushNamed(
-            context,
-            '/detail',
-            arguments: product,
-          );
+          Navigator.pushNamed(context, '/detail', arguments: product);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              // Yerel (asset) ürün görseli.
               child: Container(
                 color: Colors.white,
                 padding: const EdgeInsets.all(8),
-                child: Image.asset(
-                  product.imageUrl,
-                  fit: BoxFit.contain,
-                ),
+                child: Image.asset(product.imageUrl, fit: BoxFit.contain),
               ),
             ),
             Padding(

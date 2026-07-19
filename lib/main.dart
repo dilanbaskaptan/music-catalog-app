@@ -7,18 +7,16 @@ void main() {
   runApp(const MyApp());
 }
 
-// Uygulamanın kök widget'ı.
-// Named routes (isimlendirilmiş rotalar) ve genel tema burada tanımlanır.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Color Hunt paletinden seçilen mavi/yeşil ağırlıklı renkler.
-    const primaryColor = Color(0xFF09637E); // koyu lacivert-teal
-    const secondaryColor = Color(0xFF088395); // teal
-    const tertiaryColor = Color(0xFF7AB2B2); // yeşilimsi mavi
-    const backgroundColor = Color(0xFFEBF4F6); // açık mavi-beyaz
+    // Color Hunt'tan aldığım mavi/yeşil palet
+    const primaryColor = Color(0xFF09637E);
+    const secondaryColor = Color(0xFF088395);
+    const tertiaryColor = Color(0xFF7AB2B2);
+    const backgroundColor = Color(0xFFEBF4F6);
 
     return MaterialApp(
       title: 'Mini Catalog App',
@@ -41,20 +39,22 @@ class MyApp extends StatelessWidget {
         ),
         cardTheme: CardThemeData(
           elevation: 2,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             backgroundColor: secondaryColor,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
         ),
       ),
-      // Uygulamanın başlangıç rotası.
       initialRoute: '/',
-      // Named routes: sayfalar arasında isimle geçiş yapmamızı sağlar.
-      // Böylece Navigator.pushNamed(context, '/cart') gibi çağrılar kullanılabilir.
+      // named routes sayesinde Navigator.pushNamed(context, '/cart') gibi çağırabiliyoruz
       routes: {
         '/': (context) => const HomeScreen(),
         '/detail': (context) => const ProductDetailScreen(),
